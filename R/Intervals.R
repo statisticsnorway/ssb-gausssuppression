@@ -348,6 +348,10 @@ ComputeIntervals1 <- function(a,
     flush.console()
     f.obj <- as.vector(x[!a$yKnown, i])
     
+    if (all(f.obj == 0)) {
+      lo[i] <- 0
+      up[i] <- 0
+    } else {
     lo[i] <- PackageVal(
       max = FALSE,
       obj = f.obj,
@@ -364,6 +368,7 @@ ComputeIntervals1 <- function(a,
       rhs = f.rhs,
       types = c("C", "I")[1 + allInt]
     )
+    }
     
 }
 
