@@ -41,7 +41,9 @@ interval_suppression <- function(x,
   suppressed <- rep(FALSE, m)
   suppressed[primary] <- TRUE
   suppressed[secondary] <- TRUE
-  suppressed[hidden] <- TRUE     # in interval computation, hidden similar to  secondary
+  
+  suppressed_and_hidden <- suppressed
+  suppressed_and_hidden[hidden] <- TRUE  # in interval computation, hidden similar to  secondary
   
   suppressed_integer <- rep(0L, m)
   suppressed_integer[primary] <- 1L
@@ -52,7 +54,7 @@ interval_suppression <- function(x,
     x = x,
     z = z,
     primary = primary,
-    suppressed = suppressed,
+    suppressed = suppressed_and_hidden,
     minVal = minVal,
     allInt = allInt,
     lpPackage = lpPackage,
@@ -74,7 +76,7 @@ interval_suppression <- function(x,
     x = x,
     z = z,
     primary = risky, 
-    suppressed = suppressed,
+    suppressed = suppressed_and_hidden,
     candidates = candidates, 
     minVal = minVal,
     allInt = allInt,
@@ -88,10 +90,8 @@ interval_suppression <- function(x,
   primary2[newPrimary] <- TRUE
   
   suppressed_integer[newPrimary] <- 3L
-  suppressed1 <- suppressed
-  suppressed2 <- suppressed1
-  suppressed2[primary2] <- TRUE
-  suppressed <- suppressed2
+  suppressed[primary2] <- TRUE
+  suppressed_and_hidden[primary2] <- TRUE
   
   if (any(cell_grouping>0)) {
     ncol_old <- ncol(x)
@@ -102,21 +102,26 @@ interval_suppression <- function(x,
     forced_ <- forced  
   }
   
-
-  secondary <- GaussSuppression(x = x_, candidates = candidates, primary = suppressed, forced = forced_, hidden = hidden, singleton = NULL, singletonMethod = "none", printInc = printInc, whenEmptyUnsuppressed = NULL, xExtraPrimary = xExtraPrimary, 
+  
+  hidden2 <- suppressed_and_hidden
+  hidden2[primary2] <- FALSE
+    
+  secondary <- GaussSuppression(x = x_, candidates = candidates, primary = primary2, forced = forced_, hidden =  hidden2, singleton = NULL, singletonMethod = "none", printInc = printInc, whenEmptyUnsuppressed = NULL, xExtraPrimary = xExtraPrimary, 
+                                force_gauss = TRUE,
                                 ...)
   
   suppressed_integer[secondary] <- 4L
   
   
   suppressed[secondary] <- TRUE
+  suppressed_and_hidden[secondary] <- TRUE
   
   
   gauss_intervals <- ComputeIntervals(
     x = x,
     z = z,
     primary = primary,
-    suppressed = suppressed,
+    suppressed = suppressed_and_hidden,
     minVal = minVal,
     allInt = allInt,
     lpPackage = lpPackage,
@@ -140,7 +145,7 @@ interval_suppression <- function(x,
   }
   
   if(any(risky)){
-    warning(paste("Still", sum(risky) ,"risky (Algorithm may iterate in the future)."))
+    warning(paste("Still", sum(risky) ,"risky."))
   }
   
   num <- cbind(num, as.data.frame(gauss_intervals))
