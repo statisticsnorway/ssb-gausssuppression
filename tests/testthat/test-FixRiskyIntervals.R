@@ -42,7 +42,7 @@ test_that("FixRiskyIntervals", {
                                    loProtectionLimit = 2, 
                                    rangeMin =3,
                                    protectionIntervals = TRUE,
-                                   lpPackage = "lpSolve")})
+                                   lpPackage = lpPackage)})
     
     
     cout <- c("141: 1 new, (278.8) 129-136+130+", 
