@@ -66,7 +66,9 @@ unless \code{preAggregate} is \code{TRUE} and \code{aggregatePackage} is \code{"
 
 \item{freqVar}{A single variable holding counts (name or number).}
 
-\item{...}{Further arguments to be passed to the supplied functions and to \code{\link[SSBtools]{ModelMatrix}} (such as \code{inputInOutput} and \code{removeEmpty}).}
+\item{...}{Further arguments to be passed to the supplied functions,
+to \code{\link[SSBtools:ModelMatrix]{SSBtools::ModelMatrix()}} (such as \code{inputInOutput} and \code{removeEmpty}),
+and to \code{\link[SSBtools:GaussSuppression]{SSBtools::GaussSuppression()}} (such as \code{run_gauss}).}
 
 \item{numVar}{Other numerical variables to be aggregated}
 
@@ -209,12 +211,11 @@ to linearly independent cells,
 4 = further suppression according to the final gauss algorithm.
 \item Intervals \verb{[lo_1, up_1]} are calculated prior to additional suppression.
 \item To disable additional suppression, set \code{intervalSuppression = FALSE}.
-
-\if{html}{\out{<div class="sourceCode">}}\preformatted{         Please note that additional suppression based on parameters other than
-         rangePercent and rangeMin is currently considered experimental.
-         In particular, the names of the newer parameters may still change.
-}\if{html}{\out{</div>}}
 }
+\item Note that additional suppression, as described in the previous bullet point,
+can be combined with \code{run_gauss = FALSE}. This means that all secondary
+suppression is based on the interval suppression algorithm.
+This may result in a better solution, but at the cost of much longer computation times.
 }}
 
 \item{intervalSuppression}{Logical. If \code{FALSE}, additional suppression to satisfy interval

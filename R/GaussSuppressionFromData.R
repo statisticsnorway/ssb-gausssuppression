@@ -170,9 +170,11 @@
 #'    
 #'    - To disable additional suppression, set `intervalSuppression = FALSE`.  
 #'    
-#'                   Please note that additional suppression based on parameters other than
-#'                   rangePercent and rangeMin is currently considered experimental.
-#'                   In particular, the names of the newer parameters may still change.                   
+#' * Note that additional suppression, as described in the previous bullet point,
+#'   can be combined with `run_gauss = FALSE`. This means that all secondary
+#'   suppression is based on the interval suppression algorithm.
+#'   This may result in a better solution, but at the cost of much longer computation times.  
+#'    
 #'    
 #' @param intervalSuppression
 #'   Logical. If `FALSE`, additional suppression to satisfy interval
@@ -265,7 +267,10 @@
 #'   globally with e.g.
 #'   `options(GaussSuppression.allowed_unused_dots = c("plotColor", "lineType"))`.
 #'   
-#' @param ... Further arguments to be passed to the supplied functions and to \code{\link[SSBtools]{ModelMatrix}} (such as `inputInOutput` and `removeEmpty`).
+#' @param ... Further arguments to be passed to the supplied functions,
+#'   to [SSBtools::ModelMatrix()] (such as `inputInOutput` and `removeEmpty`),
+#'   and to [SSBtools::GaussSuppression()] (such as `run_gauss`).
+#'   
 #'
 #' @return Aggregated data with suppression information
 #' @export
