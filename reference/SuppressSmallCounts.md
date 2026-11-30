@@ -63,9 +63,11 @@ SuppressSmallCounts(
 
 - ...:
 
-  Further arguments to be passed to the supplied functions and to
-  [`ModelMatrix`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
-  (such as `inputInOutput` and `removeEmpty`).
+  Further arguments to be passed to the supplied functions, to
+  [`SSBtools::ModelMatrix()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
+  (such as `inputInOutput` and `removeEmpty`), and to
+  [`SSBtools::GaussSuppression()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html)
+  (such as `run_gauss`).
 
 - spec:
 
@@ -328,23 +330,23 @@ FormulaSelection(output, ~(age + eu) * year)
 #> 1  Total Total Total   59   FALSE      FALSE
 #> 2    old Total Total   38   FALSE      FALSE
 #> 3  young Total Total   21   FALSE      FALSE
-#> 7  Total Total  2014   20   FALSE      FALSE
-#> 8  Total Total  2015   18   FALSE      FALSE
-#> 9  Total Total  2016   21   FALSE      FALSE
-#> 10 Total    EU Total   46   FALSE      FALSE
-#> 11 Total nonEU Total   13   FALSE      FALSE
-#> 18   old Total  2014   13   FALSE      FALSE
-#> 19   old Total  2015   13   FALSE      FALSE
-#> 20   old Total  2016   12   FALSE      FALSE
-#> 21 young Total  2014    7   FALSE      FALSE
-#> 22 young Total  2015    5   FALSE      FALSE
-#> 23 young Total  2016    9   FALSE      FALSE
-#> 33 Total    EU  2014   15   FALSE      FALSE
-#> 34 Total nonEU  2014    5   FALSE      FALSE
-#> 35 Total    EU  2015   15   FALSE      FALSE
-#> 36 Total nonEU  2015    3   FALSE      FALSE
-#> 37 Total    EU  2016   16   FALSE      FALSE
-#> 38 Total nonEU  2016    5   FALSE      FALSE
+#> 4  Total Total  2014   20   FALSE      FALSE
+#> 5  Total Total  2015   18   FALSE      FALSE
+#> 6  Total Total  2016   21   FALSE      FALSE
+#> 7  Total    EU Total   46   FALSE      FALSE
+#> 8  Total nonEU Total   13   FALSE      FALSE
+#> 9    old Total  2014   13   FALSE      FALSE
+#> 10   old Total  2015   13   FALSE      FALSE
+#> 11   old Total  2016   12   FALSE      FALSE
+#> 12 young Total  2014    7   FALSE      FALSE
+#> 13 young Total  2015    5   FALSE      FALSE
+#> 14 young Total  2016    9   FALSE      FALSE
+#> 15 Total    EU  2014   15   FALSE      FALSE
+#> 16 Total nonEU  2014    5   FALSE      FALSE
+#> 17 Total    EU  2015   15   FALSE      FALSE
+#> 18 Total nonEU  2015    3   FALSE      FALSE
+#> 19 Total    EU  2016   16   FALSE      FALSE
+#> 20 Total nonEU  2016    5   FALSE      FALSE
 
 
 # To illustrate hierarchical_extend0 

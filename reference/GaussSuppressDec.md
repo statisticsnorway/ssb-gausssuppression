@@ -298,11 +298,11 @@ FormulaSelection(b, ~sector2 * geo)
 #> 4   Iceland   Total    4  37.1   FALSE      FALSE  0.000000      TRUE   FALSE
 #> 5  Portugal   Total    8 162.5   FALSE      FALSE  0.000000      TRUE   FALSE
 #> 6     Spain   Total    8 262.7   FALSE      FALSE  0.000000      TRUE   FALSE
-#> 13  Iceland private    4  37.1   FALSE      FALSE  0.000000      TRUE   FALSE
-#> 14 Portugal private    6 138.9   FALSE       TRUE  1.058169      TRUE   FALSE
-#> 15    Spain private    6 253.5   FALSE       TRUE -1.058169      TRUE   FALSE
-#> 16 Portugal  public    2  23.6    TRUE       TRUE -1.058169      TRUE   FALSE
-#> 17    Spain  public    2   9.2    TRUE       TRUE  1.058169      TRUE   FALSE
+#> 7   Iceland private    4  37.1   FALSE      FALSE  0.000000      TRUE   FALSE
+#> 8  Portugal private    6 138.9   FALSE       TRUE  1.058169      TRUE   FALSE
+#> 9     Spain private    6 253.5   FALSE       TRUE -1.058169      TRUE   FALSE
+#> 10 Portugal  public    2  23.6    TRUE       TRUE -1.058169      TRUE   FALSE
+#> 11    Spain  public    2   9.2    TRUE       TRUE  1.058169      TRUE   FALSE
 #>    sector2   eu nUnique company
 #> 1     <NA> <NA>      NA    <NA>
 #> 2     <NA> <NA>      NA    <NA>
@@ -310,10 +310,10 @@ FormulaSelection(b, ~sector2 * geo)
 #> 4     <NA> <NA>      NA    <NA>
 #> 5     <NA> <NA>      NA    <NA>
 #> 6     <NA> <NA>      NA    <NA>
-#> 13    <NA> <NA>      NA    <NA>
-#> 14    <NA> <NA>      NA    <NA>
-#> 15    <NA> <NA>      NA    <NA>
-#> 16    <NA> <NA>      NA    <NA>
-#> 17    <NA> <NA>      NA    <NA>
+#> 7     <NA> <NA>      NA    <NA>
+#> 8     <NA> <NA>      NA    <NA>
+#> 9     <NA> <NA>      NA    <NA>
+#> 10    <NA> <NA>      NA    <NA>
+#> 11    <NA> <NA>      NA    <NA>
                       
 ```

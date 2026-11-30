@@ -97,9 +97,11 @@ SuppressFewContributors(
 
 - ...:
 
-  Further arguments to be passed to the supplied functions and to
-  [`ModelMatrix`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
-  (such as `inputInOutput` and `removeEmpty`).
+  Further arguments to be passed to the supplied functions, to
+  [`SSBtools::ModelMatrix()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
+  (such as `inputInOutput` and `removeEmpty`), and to
+  [`SSBtools::GaussSuppression()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html)
+  (such as `run_gauss`).
 
 - spec:
 

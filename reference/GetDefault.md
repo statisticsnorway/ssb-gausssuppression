@@ -19,6 +19,10 @@ GetDefault(fun, parameter, ifnotfound = NULL)
 
   parameter name
 
+- ifnotfound:
+
+  The value to return if no default value is found.
+
 ## Value
 
 The default parameter, possibly evaluated.

@@ -97,9 +97,11 @@ SuppressDominantCells(
 
 - ...:
 
-  Further arguments to be passed to the supplied functions and to
-  [`ModelMatrix`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
-  (such as `inputInOutput` and `removeEmpty`).
+  Further arguments to be passed to the supplied functions, to
+  [`SSBtools::ModelMatrix()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
+  (such as `inputInOutput` and `removeEmpty`), and to
+  [`SSBtools::GaussSuppression()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html)
+  (such as `run_gauss`).
 
 - candidatesVar:
 
@@ -453,11 +455,11 @@ FormulaSelection(output, ~sector2 * geo)
 #> 4   Iceland   Total    4  37.1   FALSE      FALSE
 #> 5  Portugal   Total    8 162.5   FALSE      FALSE
 #> 6     Spain   Total    8 262.7   FALSE      FALSE
-#> 13  Iceland private    4  37.1   FALSE      FALSE
-#> 14 Portugal private    6 138.9   FALSE       TRUE
-#> 15    Spain private    6 253.5   FALSE       TRUE
-#> 16 Portugal  public    2  23.6    TRUE       TRUE
-#> 17    Spain  public    2   9.2    TRUE       TRUE
+#> 7   Iceland private    4  37.1   FALSE      FALSE
+#> 8  Portugal private    6 138.9   FALSE       TRUE
+#> 9     Spain private    6 253.5   FALSE       TRUE
+#> 10 Portugal  public    2  23.6    TRUE       TRUE
+#> 11    Spain  public    2   9.2    TRUE       TRUE
                       
                       
 # This example is similar to the one in the documentation of tables_by_formulas,  

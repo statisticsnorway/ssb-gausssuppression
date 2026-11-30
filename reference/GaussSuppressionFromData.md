@@ -82,9 +82,11 @@ GaussSuppressionFromData(
 
 - ...:
 
-  Further arguments to be passed to the supplied functions and to
-  [`ModelMatrix`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
-  (such as `inputInOutput` and `removeEmpty`).
+  Further arguments to be passed to the supplied functions, to
+  [`SSBtools::ModelMatrix()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html)
+  (such as `inputInOutput` and `removeEmpty`), and to
+  [`SSBtools::GaussSuppression()`](https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html)
+  (such as `run_gauss`).
 
 - numVar:
 
@@ -320,9 +322,11 @@ GaussSuppressionFromData(
     - To disable additional suppression, set
       `intervalSuppression = FALSE`.
 
-                   Please note that additional suppression based on parameters other than
-                   rangePercent and rangeMin is currently considered experimental.
-                   In particular, the names of the newer parameters may still change.
+  - Note that additional suppression, as described in the previous
+    bullet point, can be combined with `run_gauss = FALSE`. This means
+    that all secondary suppression is based on the interval suppression
+    algorithm. This may result in a better solution, but at the cost of
+    much longer computation times.
 
 - intervalSuppression:
 

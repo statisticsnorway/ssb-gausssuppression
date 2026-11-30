@@ -120,3 +120,6 @@
   :
 
   Default `targeting` function for SuppressKDisclosure()
+
+- [`suppress_double()`](https://statisticsnorway.github.io/ssb-gausssuppression/reference/suppress_double.md)
+  : Cell Suppression with Double Coding and Difference Cells

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">GaussSuppression</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -132,7 +132,9 @@ in dominance rule</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Further arguments to be passed to the supplied functions and to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html" class="external-link">ModelMatrix</a></code> (such as <code>inputInOutput</code> and <code>removeEmpty</code>).</p></dd>
+<dd><p>Further arguments to be passed to the supplied functions,
+to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html" class="external-link">SSBtools::ModelMatrix()</a></code> (such as <code>inputInOutput</code> and <code>removeEmpty</code>),
+and to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html" class="external-link">SSBtools::GaussSuppression()</a></code> (such as <code>run_gauss</code>).</p></dd>
 
 
 <dt id="arg-candidatesvar">candidatesVar<a class="anchor" aria-label="anchor" href="#arg-candidatesvar"></a></dt>
@@ -481,11 +483,11 @@ Necessary to include here since the specification in <code>spec</code> cannot ta
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4   Iceland   Total    4  37.1   FALSE      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5  Portugal   Total    8 162.5   FALSE      FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6     Spain   Total    8 262.7   FALSE      FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13  Iceland private    4  37.1   FALSE      FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 Portugal private    6 138.9   FALSE       TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15    Spain private    6 253.5   FALSE       TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 Portugal  public    2  23.6    TRUE       TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17    Spain  public    2   9.2    TRUE       TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   Iceland private    4  37.1   FALSE      FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Portugal private    6 138.9   FALSE       TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     Spain private    6 253.5   FALSE       TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Portugal  public    2  23.6    TRUE       TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    Spain  public    2   9.2    TRUE       TRUE</span>
 <span class="r-in"><span>                      </span></span>
 <span class="r-in"><span>                      </span></span>
 <span class="r-in"><span><span class="co"># This example is similar to the one in the documentation of tables_by_formulas,  </span></span></span>

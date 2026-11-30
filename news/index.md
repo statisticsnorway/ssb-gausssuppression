@@ -2,6 +2,8 @@
 
 ## GaussSuppression 1.3.2
 
+CRAN release: 2026-10-30
+
 - Documentation of
   [`SuppressKDisclosure()`](https://statisticsnorway.github.io/ssb-gausssuppression/reference/SuppressKDisclosure.md)
   improved.

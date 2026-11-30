@@ -11,7 +11,7 @@ secondary suppression by Gaussian elimination by GaussSuppression"><meta propert
 
     <a class="navbar-brand me-2" href="../index.html">GaussSuppression</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,7 +124,9 @@ unless <code>preAggregate</code> is <code>TRUE</code> and <code>aggregatePackage
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Further arguments to be passed to the supplied functions and to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html" class="external-link">ModelMatrix</a></code> (such as <code>inputInOutput</code> and <code>removeEmpty</code>).</p></dd>
+<dd><p>Further arguments to be passed to the supplied functions,
+to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/ModelMatrix.html" class="external-link">SSBtools::ModelMatrix()</a></code> (such as <code>inputInOutput</code> and <code>removeEmpty</code>),
+and to <code><a href="https://statisticsnorway.github.io/ssb-ssbtools/reference/GaussSuppression.html" class="external-link">SSBtools::GaussSuppression()</a></code> (such as <code>run_gauss</code>).</p></dd>
 
 
 <dt id="arg-numvar">numVar<a class="anchor" aria-label="anchor" href="#arg-numvar"></a></dt>
@@ -323,11 +325,12 @@ coded as:
 to linearly independent cells,
 4 = further suppression according to the final gauss algorithm.</p></li>
 <li><p>Intervals <code>[lo_1, up_1]</code> are calculated prior to additional suppression.</p></li>
-<li><p>To disable additional suppression, set <code>intervalSuppression = FALSE</code>.</p>
-<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>         Please note that additional suppression based on parameters other than</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>         rangePercent and rangeMin is currently considered experimental.</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>         In particular, the names of the newer parameters may still change.</span></code></pre><p></p></div></li>
+<li><p>To disable additional suppression, set <code>intervalSuppression = FALSE</code>.</p></li>
 </ul></li>
+<li><p>Note that additional suppression, as described in the previous bullet point,
+can be combined with <code>run_gauss = FALSE</code>. This means that all secondary
+suppression is based on the interval suppression algorithm.
+This may result in a better solution, but at the cost of much longer computation times.</p></li>
 </ul></dd>
 
 
