@@ -46,6 +46,7 @@ interval_suppression <- function(x,
   suppressed_and_hidden[hidden] <- TRUE  # in interval computation, hidden similar to  secondary
   
   suppressed_integer <- rep(0L, m)
+  suppressed_integer[hidden] <- NA
   suppressed_integer[primary] <- 1L
   suppressed_integer[secondary] <- 2L
   
