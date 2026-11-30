@@ -8,7 +8,7 @@
 #'
 #' @param fun A function
 #' @param parameter parameter name
-#' @param ifnotfound 
+#' @param ifnotfound The value to return if no default value is found.
 #'
 #' @return The default parameter, possibly evaluated. 
 #' @export
