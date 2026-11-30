@@ -7,6 +7,19 @@
   -  The function was developed with Eurostat's requirements for double
      reporting during the revision of the Statistical Classification of
      Economic Activities (NACE) in mind.
+* The support for interval protection introduced in version 1.2.0 is no longer considered experimental.
+* Fixed a problem with hidden cells combined with interval suppression.
+  - The use of `hidden` in combination with interval suppression was enabled in version 1.1.5, 
+    but could lead to unnecessary secondary suppressions.  
+* It is now possible to use `run_gauss = FALSE`.
+  - This is made possible by updates to the
+    [SSBtools package](https://CRAN.R-project.org/package=SSBtools)
+    (version 1.9.0).
+  - Can be used to obtain fast but incorrect results.
+  - Can also be used to perform secondary suppression based solely on
+    the interval suppression algorithm.
+    See the description of the `linkedGauss` parameter in
+    `GaussSuppressionFromData()`.
 
 
 ## GaussSuppression 1.3.2
