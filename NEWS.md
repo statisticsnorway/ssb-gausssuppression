@@ -1,4 +1,4 @@
-## GaussSuppression x.x.x
+## GaussSuppression 1.3.4
 * New wrapper function `suppress_double()` to handle two alternative 
   classifications of the same variable.
   - One of the two classifications can be prioritized.
