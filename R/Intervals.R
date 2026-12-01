@@ -256,11 +256,6 @@ ComputeIntervals1 <- function(a,
   lo <- rep(NA_integer_, ncol(x))
   up <- lo
   
-  if (lpPackage == "highs") {
-    lpPackage <- "highs2"
-  }
-  
-  
   if (lpPackage == "lpSolve"){
     eqtxt <- "="
   } else{
@@ -342,69 +337,23 @@ ComputeIntervals1 <- function(a,
   if (lpPackage == "Rglpk") PackageVal = RglpkVal
   if (lpPackage == "highs") PackageVal = highsVal
   
-  if (lpPackage == "highs2") {
-    PackageVal <- highsVal2(
-      mat = f.con,
-      dir = f.dir,
-      rhs = f.rhs,
-      types = c("C", "I")[1 + allInt]
-    )
-  }
+  variant <- get0("highs_variant", ifnotfound = 1L)
+  interval_order <- get0("interval_order", ifnotfound = "alternating")
+  if (verbose & variant>1) cat("Using variant ",  variant,"for intervals...\n")
   
   
-  for (j in which(check)) {
-    
-    if (verbose) if (j %% max(1, length(primary3) %/% 50) == 0) {
-      cat("-")
-      flush.console()
-    }
-    
-    i <- primary3[j]
-    flush.console()
-    
-    f.obj <- as.vector(x[!a$yKnown, i])
-    
-
+  result <- compute_interval_bounds(
+    a, x, primary3, check,
+    f.con, f.dir, f.rhs,
+    allInt, PackageVal, lpPackage,
+    variant = variant,
+    interval_order = interval_order,
+    verbose = verbose
+  )
   
-    if (all(f.obj == 0)) {
-      lo[i] <- 0
-      up[i] <- 0
-    } else {
-    if (lpPackage == "highs2") {
-      
-      lo[i] <- PackageVal(
-        max = FALSE,
-        obj = f.obj
-      )
-      
-      up[i] <- PackageVal(
-        max = TRUE,
-        obj = f.obj
-      )
-      
-    } else {
-      
-      lo[i] <- PackageVal(
-        max = FALSE,
-        obj = f.obj,
-        mat = f.con,
-        dir = f.dir,
-        rhs = f.rhs,
-        types = c("C", "I")[1 + allInt]
-      )
-      
-      up[i] <- PackageVal(
-        max = TRUE,
-        obj = f.obj,
-        mat = f.con,
-        dir = f.dir,
-        rhs = f.rhs,
-        types = c("C", "I")[1 + allInt]
-      )
-    }
-  }
-    }
-    
+  lo <- result$lo
+  up <- result$up  
+  
 
 # Add values "removed" by Reduce0exact
 # a$y: A version of y (freq here) with known values correct and others zero
