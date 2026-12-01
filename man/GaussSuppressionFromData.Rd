@@ -66,7 +66,9 @@ unless \code{preAggregate} is \code{TRUE} and \code{aggregatePackage} is \code{"
 
 \item{freqVar}{A single variable holding counts (name or number).}
 
-\item{...}{Further arguments to be passed to the supplied functions and to \code{\link[SSBtools]{ModelMatrix}} (such as \code{inputInOutput} and \code{removeEmpty}).}
+\item{...}{Further arguments to be passed to the supplied functions,
+to \code{\link[SSBtools:ModelMatrix]{SSBtools::ModelMatrix()}} (such as \code{inputInOutput} and \code{removeEmpty}),
+and to \code{\link[SSBtools:GaussSuppression]{SSBtools::GaussSuppression()}} (such as \code{run_gauss}).}
 
 \item{numVar}{Other numerical variables to be aggregated}
 
@@ -209,12 +211,11 @@ to linearly independent cells,
 4 = further suppression according to the final gauss algorithm.
 \item Intervals \verb{[lo_1, up_1]} are calculated prior to additional suppression.
 \item To disable additional suppression, set \code{intervalSuppression = FALSE}.
-
-\if{html}{\out{<div class="sourceCode">}}\preformatted{         Please note that additional suppression based on parameters other than
-         rangePercent and rangeMin is currently considered experimental.
-         In particular, the names of the newer parameters may still change.
-}\if{html}{\out{</div>}}
 }
+\item Note that additional suppression, as described in the previous bullet point,
+can be combined with \code{run_gauss = FALSE}. This means that all secondary
+suppression is based on the interval suppression algorithm.
+This may result in a better solution, but at the cost of much longer computation times.
 }}
 
 \item{intervalSuppression}{Logical. If \code{FALSE}, additional suppression to satisfy interval
@@ -228,7 +229,7 @@ Parameter \code{pkg} to \code{\link[SSBtools]{aggregate_by_pkg}}.}
 Parameter \code{include_na} to \code{\link[SSBtools]{aggregate_by_pkg}}.
 Note that NAs will not be present in the output table's dimensions regardless of the value of \code{aggregateNA}.
 When using the formula interface, this is controlled by the \code{NAomit} parameter (default \code{TRUE}),
-which is passed to the function \code{\link[SSBtools:FormulaSums]{SSBtools::Formula2ModelMatrix()}}.
+which is passed to the function \code{\link[SSBtools:Formula2ModelMatrix]{SSBtools::Formula2ModelMatrix()}}.
 It is through this use of the formula interface that NAs in the input data make sense.
 Note that under normal circumstances, grouping variables should not use NA to represent a category.
 As such, if NAs are present in the grouping variables, using the \code{dimVar} or \code{hierarchies} interfaces

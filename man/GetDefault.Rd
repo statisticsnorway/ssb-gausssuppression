@@ -11,7 +11,7 @@ GetDefault(fun, parameter, ifnotfound = NULL)
 
 \item{parameter}{parameter name}
 
-\item{ifnotfound}{}
+\item{ifnotfound}{The value to return if no default value is found.}
 }
 \value{
 The default parameter, possibly evaluated.

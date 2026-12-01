@@ -364,6 +364,12 @@ ComputeIntervals1 <- function(a,
     
     f.obj <- as.vector(x[!a$yKnown, i])
     
+
+  
+    if (all(f.obj == 0)) {
+      lo[i] <- 0
+      up[i] <- 0
+    } else {
     if (lpPackage == "highs2") {
       
       lo[i] <- PackageVal(
@@ -397,7 +403,7 @@ ComputeIntervals1 <- function(a,
       )
     }
   }
-  
+    }
     
 
 # Add values "removed" by Reduce0exact

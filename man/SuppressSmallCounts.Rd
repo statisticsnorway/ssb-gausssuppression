@@ -33,7 +33,9 @@ Thus, the variables can also be coded by \code{"rowFactor"} or \code{""}, which 
 
 \item{formula}{A model formula}
 
-\item{...}{Further arguments to be passed to the supplied functions and to \code{\link[SSBtools]{ModelMatrix}} (such as \code{inputInOutput} and \code{removeEmpty}).}
+\item{...}{Further arguments to be passed to the supplied functions,
+to \code{\link[SSBtools:ModelMatrix]{SSBtools::ModelMatrix()}} (such as \code{inputInOutput} and \code{removeEmpty}),
+and to \code{\link[SSBtools:GaussSuppression]{SSBtools::GaussSuppression()}} (such as \code{run_gauss}).}
 
 \item{spec}{\code{NULL} or a named list of arguments that will act as default values.}
 }

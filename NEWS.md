@@ -1,4 +1,41 @@
+## GaussSuppression 1.3.4
+* New wrapper function `suppress_double()` to handle two alternative 
+  classifications of the same variable.
+  - One of the two classifications can be prioritized.
+  - Alternatively, previously published results for one of the classifications 
+    can be supplied as input (experimental functionality).
+  -  The function was developed with Eurostat's requirements for double
+     reporting during the revision of the Statistical Classification of
+     Economic Activities (NACE) in mind.
+* The support for interval protection introduced in version 1.2.0 is no longer considered experimental.
+* Fixed a problem with hidden cells combined with interval suppression.
+  - The use of `hidden` in combination with interval suppression was enabled in version 1.1.5, 
+    but could lead to unnecessary secondary suppressions.  
+* It is now possible to use `run_gauss = FALSE`.
+  - This is made possible by updates to the
+    [SSBtools package](https://CRAN.R-project.org/package=SSBtools)
+    (version 1.9.0).
+  - Can be used to obtain fast but incorrect results.
+  - Can also be used to perform secondary suppression based solely on
+    the interval suppression algorithm.
+    See the description of the `linkedGauss` parameter in
+    `GaussSuppressionFromData()`.
 
+
+## GaussSuppression 1.3.2
+* Documentation of `SuppressKDisclosure()` improved.
+  - Added a reference to the *"Privacy in Statistical Databases 2026"* paper, 
+    [Langsrud (2026)](https://doi.org/10.1007/978-3-032-37883-5_8).
+  - Earlier references by 
+    Lupp and Langsrud ([2021](https://unece.org/sites/default/files/2021-12/SDC2021_Day2_Lupp_AD.pdf), 
+    [2023](https://research.lupp.no/K_disclosure.pdf)) are now also included in the function documentation.
+* `GaussSuppressDec()` updated.
+  - New parameter `linked_rep`, used together with the `linkedGauss` parameter of 
+   `GaussSuppressionFromData()` to generate separate sets of decimal numbers for each linked table.
+  - References to [Langsrud (2019)](https://doi.org/10.1007/s11222-018-9848-9) 
+    and [Langsrud and Bøvelstad (2022)](https://doi.org/10.1007/978-3-031-13945-1_8) 
+    added to the documentation of this function and `SuppressionFromDecimals()`.
+* Package DESCRIPTION updated with additional references.   
 
 ## GaussSuppression 1.3.0
 * Major update of `SuppressKDisclosure()` and related functions.

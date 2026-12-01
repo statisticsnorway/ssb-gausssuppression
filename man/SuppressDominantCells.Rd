@@ -62,7 +62,9 @@ Typically, the variable contains the contributor IDs.}
 \item{sWeightVar}{Name of variable which represents sampling weights to be used
 in dominance rule}
 
-\item{...}{Further arguments to be passed to the supplied functions and to \code{\link[SSBtools]{ModelMatrix}} (such as \code{inputInOutput} and \code{removeEmpty}).}
+\item{...}{Further arguments to be passed to the supplied functions,
+to \code{\link[SSBtools:ModelMatrix]{SSBtools::ModelMatrix()}} (such as \code{inputInOutput} and \code{removeEmpty}),
+and to \code{\link[SSBtools:GaussSuppression]{SSBtools::GaussSuppression()}} (such as \code{run_gauss}).}
 
 \item{candidatesVar}{Variable to be used in the candidate function to prioritize cells for
 publication and thus not suppression. If not specified, the same variable that is
