@@ -1,13 +1,14 @@
 # Experimental HiGHS interval implementations.
 # Keep the existing highsVal() unchanged in the package.
 
-highs_create_model <- function(mat, dir, rhs, types) {
+
+highs_create_model <- function(mat, dir, rhs, types, lower = rep(0, ncol(mat))) {
   n <- ncol(mat)
   lhs <- rhs
   rhs[dir == ">="] <- Inf
   lhs[dir == "<="] <- -Inf
   if (length(types) == 1L) types <- rep(types, n)
-  highs::highs_model(Q = NULL, L = numeric(n), lower = rep(0, n),
+  highs::highs_model(Q = NULL, L = numeric(n), lower = lower,
                      upper = rep(Inf, n), A = mat, lhs = lhs,
                      rhs = rhs, types = types, maximum = FALSE)
 }
@@ -104,6 +105,23 @@ highs_val_10 <- function(solver, max, obj) {
   highs_wrapper_value(solver)
 }
 
+# 11: Reuse the augmented model, create a new solver per bound.
+highs_val_11 <- function(prob, max, index, n) {
+  obj <- numeric(n)
+  obj[index] <- 1
+  highs_val_4(prob, max, obj)
+}
+
+# 12: Reuse the augmented solver and update at most two coefficients.
+# Keep minimization throughout to avoid the wrapper maximum() bug.
+highs_val_12 <- function(solver, max, index, previous_index) {
+  if (previous_index != 0L && previous_index != index)
+    solver$L(previous_index, 0)
+  solver$L(index, if (max) -1 else 1)
+  value <- highs_wrapper_value(solver)
+  if (max) -value else value
+}
+
 # Drop-in interval loop after all constraint preparation in ComputeIntervals1.
 # PackageVal is the original solver function (highsVal, LpVal, etc.).
 # For non-HiGHS solvers the original alternating order is retained.
@@ -113,7 +131,7 @@ compute_interval_bounds <- function(a, x, primary3, check, f.con, f.dir,
                                     interval_order = c("alternating", "grouped", "reverse"),
                                     verbose = FALSE) {
   interval_order <- match.arg(interval_order)
-  stopifnot(length(variant) == 1L, variant %in% 1:10)
+  stopifnot(length(variant) == 1L, variant %in% 1:12)
   lo <- up <- rep(NA_integer_, ncol(x))
   types <- c("C", "I")[1 + allInt]
   js <- which(check)
@@ -122,7 +140,30 @@ compute_interval_bounds <- function(a, x, primary3, check, f.con, f.dir,
     interval_order <- "alternating"
   }
   if (!length(js)) return(list(lo = lo, up = up))
-  if (variant != 1L) {
+  if (variant %in% 11:12) {
+    attack_matrix <- x[!a$yKnown, primary3[js], drop = FALSE]
+    n_original <- ncol(f.con)
+    stopifnot(nrow(attack_matrix) == n_original)
+    zero_attack <- Matrix::colSums(attack_matrix != 0) == 0
+    zero_obj <- logical(length(primary3))
+    zero_obj[js] <- zero_attack
+    n_attack <- length(js)
+    n_augmented <- n_original + n_attack
+    mat <- rbind(
+      cbind(f.con, Matrix::Matrix(0, nrow(f.con), n_attack, sparse = TRUE)),
+      cbind(t(attack_matrix), -Matrix::Diagonal(n_attack))
+    )
+    prob <- highs_create_model(
+      mat, c(f.dir, rep("==", n_attack)),
+      c(f.rhs, numeric(n_attack)),
+      c(rep(types, n_original), rep("C", n_attack)),
+      lower = c(numeric(n_original), rep(-Inf, n_attack))
+    )
+    attack_index <- integer(length(primary3))
+    attack_index[js] <- n_original + seq_len(n_attack)
+    previous_index <- 0L
+    if (variant == 12L) solver <- highs::highs_solver(prob)
+  } else if (variant != 1L) {
     prob <- highs_create_model(f.con, f.dir, f.rhs, types)
     if (variant == 2L) val <- highs_val_2(prob)
     if (variant == 3L) val <- highs_val_3(prob)
@@ -133,7 +174,15 @@ compute_interval_bounds <- function(a, x, primary3, check, f.con, f.dir,
       highs::hi_solver_set_sense(solvers[[2L]], TRUE)
     }
   }
-  solve_bound <- function(max, obj) {
+  solve_bound <- function(max, obj, j) {
+    if (variant >= 11L && zero_obj[j]) return(0)
+    if (variant == 11L)
+      return(highs_val_11(prob, max, attack_index[j], n_augmented))
+    if (variant == 12L) {
+      value <- highs_val_12(solver, max, attack_index[j], previous_index)
+      previous_index <<- attack_index[j]
+      return(value)
+    }
     if (all(obj == 0)) return(0)
     switch(as.integer(variant),
            PackageVal(max = max, obj = obj, mat = f.con, dir = f.dir,
@@ -153,17 +202,17 @@ compute_interval_bounds <- function(a, x, primary3, check, f.con, f.dir,
     for (j in js) {
       progress(j)
       i <- primary3[j]
-      obj <- as.vector(x[!a$yKnown, i])
-      lo[i] <- solve_bound(FALSE, obj)
-      up[i] <- solve_bound(TRUE, obj)
+      obj <- if (variant <= 10L) as.vector(x[!a$yKnown, i]) else NULL
+      lo[i] <- solve_bound(FALSE, obj, j)
+      up[i] <- solve_bound(TRUE, obj, j)
     }
   } else {
     for (max in c(FALSE, TRUE)) {
       for (j in if (max && interval_order == "reverse") rev(js) else js) {
         progress(j)
         i <- primary3[j]
-        obj <- as.vector(x[!a$yKnown, i])
-        if (max) up[i] <- solve_bound(TRUE, obj) else lo[i] <- solve_bound(FALSE, obj)
+        obj <- if (variant <= 10L) as.vector(x[!a$yKnown, i]) else NULL
+        if (max) up[i] <- solve_bound(TRUE, obj, j) else lo[i] <- solve_bound(FALSE, obj, j)
       }
     }
   }
