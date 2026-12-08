@@ -251,11 +251,11 @@ ComputeIntervals1 <- function(a,
                              AsMatrix,
                              check = rep(TRUE, length(primary3)),
                              verbose = TRUE, 
-                             cell_diff3 = integer(0)) {
+                             cell_diff3 = integer(0),
+                             highs_method = "reuse_solver_primal") {
   # Vectors of limits to be filled inn
   lo <- rep(NA_integer_, ncol(x))
   up <- lo
-  
   
   if (lpPackage == "lpSolve"){
     eqtxt <- "="
@@ -312,13 +312,11 @@ ComputeIntervals1 <- function(a,
       f.con <- As_TsparseMatrix(t(f.con)) # With t() result identical to lpSolve example   
       f.con <- cbind(f.con@j + 1, f.con@i + 1, f.con@x)
     }
-    if (verbose) cat("Using lpSolve for intervals...\n")
   } 
   if (lpPackage == "Rsymphony" | lpPackage == "highs") {
     if (sparseConstraints) {
       f.con <- As_dgCMatrix(f.con) 
     }
-    if (verbose) cat("Using", lpPackage ,"for intervals...\n")
   }
   
   if (lpPackage == "Rglpk") {
@@ -327,7 +325,15 @@ ComputeIntervals1 <- function(a,
       f.con <-  slam::simple_triplet_matrix(   # Rglpk depends on slam
         f.con@i + 1L, f.con@j + 1L, f.con@x, nrow = nrow(f.con), ncol = ncol(f.con))
     }
-    if (verbose) cat("Using Rglpk for intervals...\n")
+  }
+  
+  
+  if (verbose) {
+    if (lpPackage == "highs") {
+      cat("Using highs (", highs_method, ") for intervals...\n", sep = "")
+    } else {
+      cat("Using", lpPackage, "for intervals...\n")
+    }
   }
   
   if (lpPackage == "lpSolve") {
@@ -338,40 +344,17 @@ ComputeIntervals1 <- function(a,
   if (lpPackage == "Rglpk") PackageVal = RglpkVal
   if (lpPackage == "highs") PackageVal = highsVal
   
+  result <- compute_interval_bounds(
+    a, x, primary3, check,
+    f.con, f.dir, f.rhs,
+    allInt, PackageVal, lpPackage,
+    highs_method = highs_method,
+    verbose = verbose
+  )
   
-  for (j in which(check)) {  # for (j in seq_along(primary3)) {
-    if (verbose) if (j %% max(1, length(primary3) %/% 50) == 0) {
-      cat("-")
-      flush.console()
-    }
-    i <- primary3[j]
-    flush.console()
-    f.obj <- as.vector(x[!a$yKnown, i])
-    
-    if (all(f.obj == 0)) {
-      lo[i] <- 0
-      up[i] <- 0
-    } else {
-    lo[i] <- PackageVal(
-      max = FALSE,
-      obj = f.obj,
-      mat = f.con,
-      dir = f.dir,
-      rhs = f.rhs,
-      types = c("C", "I")[1 + allInt]
-    )
-    up[i] <- PackageVal(
-      max = TRUE,
-      obj = f.obj,
-      mat = f.con,
-      dir = f.dir,
-      rhs = f.rhs,
-      types = c("C", "I")[1 + allInt]
-    )
-    }
-    
-}
-
+  lo <- result$lo
+  up <- result$up
+  
 # Add values "removed" by Reduce0exact
 # a$y: A version of y (freq here) with known values correct and others zero
 addKnown <- as.vector(Matrix::crossprod(x, a$y))
