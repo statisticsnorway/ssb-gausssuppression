@@ -12,7 +12,7 @@ highs_create_model <- function(mat, dir, rhs, types) {
                      rhs = rhs, types = types, maximum = FALSE)
 }
 
-highs_reuse_value <- function(solvers, max, obj) {
+highsVal_reuse_solver <- function(solvers, max, obj) {
   solver <- solvers[[1L + max]]
   highs::hi_solver_set_objective(solver, seq_along(obj) - 1L, obj)
   highs::hi_solver_run(solver)
@@ -65,8 +65,8 @@ compute_interval_bounds <- function(a, x, primary3, check, f.con, f.dir,
     if (all(obj == 0)) {
       lo[i] <- up[i] <- 0
     } else if (reuse_solver) {
-      lo[i] <- highs_reuse_value(solvers, FALSE, obj)
-      up[i] <- highs_reuse_value(solvers, TRUE, obj)
+      lo[i] <- highsVal_reuse_solver(solvers, FALSE, obj)
+      up[i] <- highsVal_reuse_solver(solvers, TRUE, obj)
     } else {
       lo[i] <- PackageVal(max = FALSE, obj = obj, mat = f.con, dir = f.dir,
                           rhs = f.rhs, types = types)
