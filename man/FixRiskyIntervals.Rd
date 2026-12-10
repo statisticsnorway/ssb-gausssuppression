@@ -11,7 +11,7 @@ FixRiskyIntervals(
   suppressed,
   candidates = NULL,
   minVal = NULL,
-  lpPackage = "lpSolve",
+  lpPackage = "highs",
   gaussI = FALSE,
   allInt = FALSE,
   sparseConstraints = TRUE,
@@ -40,7 +40,25 @@ Specifying 'minVal=0' would be redundant, as a minimum value of 0 is anyway
 assumed for inner cells (see details).}
 
 \item{lpPackage}{The name of the package used to solve linear programs. Currently,
-'lpSolve' (default), 'Rsymphony',  'Rglpk' and 'highs'  are supported.}
+\code{"highs"} (default), \code{"Rsymphony"}, \code{"Rglpk"} and \code{"lpSolve"} are supported.
+The use of \code{"highs"} is strongly recommended, as it is the only package
+for which reuse of solver objects has been implemented in GaussSuppression,
+resulting in substantial performance improvements for larger problems.
+
+When using \code{"highs"}, the computational method can be controlled via
+the package option \code{GaussSuppression.highs_method}.
+The following methods are available:
+\itemize{
+\item \code{"reuse_solver_primal"} (default): Reuses separate solver objects for
+minimization and maximization, using the primal simplex strategy.
+\item \code{"reuse_solver"}: As \code{"reuse_solver_primal"}, but without explicitly
+selecting the primal simplex strategy.
+\item \code{"basic"}: Uses the original implementation, calling
+\code{highs::highs_solve()} separately for each optimization problem.
+}
+
+For example, the original implementation can be selected by
+\code{options(GaussSuppression.highs_method = "basic")}.}
 
 \item{gaussI}{Boolean vector. If TRUE (default), GaussIndependent is used to
 reduce size of linear program.}

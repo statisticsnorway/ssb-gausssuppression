@@ -21,8 +21,26 @@
 #' Note that 'minVal' is interpreted as the limiting value for all suppressed cells. 
 #' Specifying 'minVal=0' would be redundant, as a minimum value of 0 is anyway 
 #' assumed for inner cells (see details).
-#' @param lpPackage The name of the package used to solve linear programs. Currently, 
-#' 'lpSolve' (default), 'Rsymphony',  'Rglpk' and 'highs'  are supported.
+#' 
+#' @param lpPackage The name of the package used to solve linear programs. Currently,
+#'   `"highs"` (default), `"Rsymphony"`, `"Rglpk"` and `"lpSolve"` are supported.
+#'   The use of `"highs"` is strongly recommended, as it is the only package
+#'   for which reuse of solver objects has been implemented in GaussSuppression,
+#'   resulting in substantial performance improvements for larger problems.
+#'
+#'   When using `"highs"`, the computational method can be controlled via
+#'   the package option `GaussSuppression.highs_method`.
+#'   The following methods are available:
+#'   - `"reuse_solver_primal"` (default): Reuses separate solver objects for
+#'     minimization and maximization, using the primal simplex strategy.
+#'   - `"reuse_solver"`: As `"reuse_solver_primal"`, but without explicitly
+#'     selecting the primal simplex strategy.
+#'   - `"basic"`: Uses the original implementation, calling
+#'     `highs::highs_solve()` separately for each optimization problem.
+#'
+#'   For example, the original implementation can be selected by
+#'   `options(GaussSuppression.highs_method = "basic")`.
+#'   
 #' @param gaussI Boolean vector. If TRUE (default), GaussIndependent is used to
 #' reduce size of linear program.
 #' @param  allInt Integer variables when TRUE. 
@@ -51,7 +69,7 @@ ComputeIntervals <-
            primary,
            suppressed,
            minVal = NULL,
-           lpPackage = "lpSolve",
+           lpPackage = "highs",
            gaussI = TRUE,
            allInt = FALSE,
            sparseConstraints = TRUE,
@@ -252,7 +270,10 @@ ComputeIntervals1 <- function(a,
                              check = rep(TRUE, length(primary3)),
                              verbose = TRUE, 
                              cell_diff3 = integer(0),
-                             highs_method = "reuse_solver_primal") {
+                             highs_method = getOption("GaussSuppression.highs_method", "reuse_solver_primal")) {
+  
+  CheckInput(highs_method, type = "character", alt = c("basic", "reuse_solver", "reuse_solver_primal"), okNULL = FALSE)
+  
   # Vectors of limits to be filled inn
   lo <- rep(NA_integer_, ncol(x))
   up <- lo

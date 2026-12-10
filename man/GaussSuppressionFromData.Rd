@@ -192,6 +192,13 @@ see details.}
 be included in the output. Valid values are the names of supported R
 packages for linear programming backends: \code{"highs"}, \code{"Rsymphony"},
 \code{"Rglpk"}, or \code{"lpSolve"}.
+\item The use of \code{"highs"} is strongly recommended, as it is the only package
+for which reuse of solver objects has been implemented in GaussSuppression,
+resulting in substantial performance improvements for larger problems.
+The computational method can be controlled via the package option
+\code{GaussSuppression.highs_method} (default: \code{"reuse_solver_primal"}).
+See the description of the \code{lpPackage} parameter in \code{\link[=ComputeIntervals]{ComputeIntervals()}}
+for details on the available methods.
 \item If interval requirements are specified, additional suppression will be
 performed to satisfy those requirements. Interval requirements can be
 set either through arguments of \code{\link[=IntervalLimits]{IntervalLimits()}} or by enabling

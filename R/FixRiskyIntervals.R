@@ -26,7 +26,7 @@ FixRiskyIntervals <-
            suppressed,
            candidates = NULL, 
            minVal = NULL,
-           lpPackage = "lpSolve",
+           lpPackage = "highs",
            gaussI = FALSE,   # Here important parameter, FALSE for best results, gaussI2 instead below  
            allInt = FALSE,
            sparseConstraints = TRUE, 
